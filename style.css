@@ -1,0 +1,180 @@
+/* jesseandriesse.info */
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+/* landing page uses the light grey background from the PDF */
+body.home { --bg: #f8f8f8; }
+
+a { color: inherit; text-decoration: none; }
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 9vw;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 85px 6vw 80px 8vw;
+}
+
+/* ---------- left column ---------- */
+.content { min-width: 0; }
+
+.site-title {
+  display: inline-block;
+  font-size: 18px;
+  text-decoration: underline;
+  margin-bottom: 40px;
+}
+
+.content p {
+  margin: 0 0 1.3em 0;
+  max-width: 34em;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.content em { font-style: italic; }
+
+/* ---------- right column ---------- */
+.side { min-width: 0; padding-top: 0; }
+
+.logo {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 200 / 60;
+  border-bottom: 1px solid #000;
+  margin-bottom: 12px;
+}
+
+.logo .star {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 17%;
+  height: auto;
+  display: block;
+}
+
+.logo .note {
+  position: absolute;
+  left: 11.5%;
+  bottom: 0;
+  height: 95%;
+  width: auto;
+  display: block;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  margin: 0 0 9px 3px;
+  font-size: 16px;
+}
+
+nav a:hover { text-decoration: underline; }
+
+/* the selected page is Times New Roman bold */
+nav a.active,
+nav a[aria-current="page"] {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: bold;
+}
+
+/* ---------- landing page ---------- */
+body.home .content { padding-top: 0; }
+
+/* ---------- graphic slideshow ---------- */
+.slideshow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 45px;
+}
+
+.slideshow .stage {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.slideshow .stage img {
+  max-width: 100%;
+  max-height: 70vh;
+  height: auto;
+  width: auto;
+  display: block;
+}
+
+.arrow {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.arrow img { width: 100%; height: 100%; display: block; }
+.arrow:hover { opacity: 0.75; }
+.arrow:focus-visible { outline: 1px solid #000; outline-offset: 3px; }
+
+.counter {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* ---------- gallery placeholder pages ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.gallery img { width: 100%; height: auto; display: block; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 800px) {
+  html, body { font-size: 17px; }
+
+  .page {
+    grid-template-columns: 1fr;
+    padding: 28px 22px 60px 22px;
+    row-gap: 30px;
+  }
+
+  /* menu first on phones, content below */
+  .side { order: -1; }
+  .content { order: 0; }
+
+  .site-title { margin-bottom: 20px; font-size: 22px; }
+  .slideshow { gap: 10px; margin-top: 25px; }
+  .arrow { width: 34px; height: 34px; }
+}
+
+/* links in the info text */
+.content p a { text-decoration: underline; }

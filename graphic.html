@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>graphic — jesseandriesse.info</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <main class="content">
+      <a class="site-title" href="index.html">jesseandriesse.info</a>
+
+      <p>selected graphic design works</p>
+
+      <div class="slideshow">
+        <button class="arrow" id="prev" type="button" aria-label="previous image">
+          <img src="images/arrow-left.png" alt="">
+        </button>
+
+        <div class="stage">
+          <img id="slide" src="" alt="">
+        </div>
+
+        <button class="arrow" id="next" type="button" aria-label="next image">
+          <img src="images/arrow-right.png" alt="">
+        </button>
+      </div>
+      <div class="counter" id="counter"></div>
+    </main>
+
+    <aside class="side">
+      <div class="logo">
+        <img class="star" src="images/star.png" alt="">
+        <img class="note" src="images/note.png" alt="">
+      </div>
+      <nav>
+        <ul>
+          <li><a href="info.html">info</a></li>
+          <li><a href="graphic.html" class="active" aria-current="page">graphic</a></li>
+          <li><a href="spatial.html">spatial</a></li>
+          <li><a href="visual-arts.html">visual arts</a></li>
+        </ul>
+      </nav>
+    </aside>
+  </div>
+
+  <script>
+    // Add your slideshow images here, in order.
+    // Upload the files to the folder images/graphic/ and list their names below.
+    var slides = [
+      "images/graphic/01.png",
+      "images/graphic/02.png",
+      "images/graphic/03.png"
+    ];
+
+    var i = 0;
+    var img = document.getElementById("slide");
+    var counter = document.getElementById("counter");
+
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      img.src = slides[i];
+      img.alt = "graphic design work " + (i + 1) + " of " + slides.length;
+      counter.textContent = (i + 1) + " / " + slides.length;
+    }
+
+    document.getElementById("prev").addEventListener("click", function () { show(i - 1); });
+    document.getElementById("next").addEventListener("click", function () { show(i + 1); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(i - 1);
+      if (e.key === "ArrowRight") show(i + 1);
+    });
+
+    // simple swipe support on phones
+    var startX = null;
+    img.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; });
+    img.addEventListener("touchend", function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) show(dx > 0 ? i - 1 : i + 1);
+      startX = null;
+    });
+
+    if (slides.length) show(0);
+  </script>
+</body>
+</html>
